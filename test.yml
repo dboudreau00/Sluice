@@ -1,0 +1,56 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        go: ['1.23', '1.24']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ${{ matrix.go }}
+
+      # The suite runs entirely against recorded fixtures, so it needs no
+      # network and no credentials. If a test ever starts requiring either,
+      # that is a bug in the test.
+      - name: Test
+        run: go test -race -coverprofile=coverage.out ./...
+
+      - name: Vet
+        run: go vet ./...
+
+      - name: Check formatting
+        run: |
+          unformatted=$(gofmt -l .)
+          if [ -n "$unformatted" ]; then
+            echo "These files need gofmt:"; echo "$unformatted"; exit 1
+          fi
+
+      - name: Coverage
+        if: matrix.go == '1.23'
+        run: go tool cover -func=coverage.out | tail -1
+
+  # Nothing here should ever pull in a dependency. This fails the build if
+  # something does, which is easier than noticing in review.
+  no-deps:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version: '1.23' }
+      - name: Assert stdlib only
+        run: |
+          if grep -qE '^\s*require' go.mod; then
+            echo "go.mod gained a dependency. sluice is stdlib-only by design."
+            exit 1
+          fi
+          go mod tidy
+          git diff --exit-code go.mod go.sum 2>/dev/null || {
+            echo "go mod tidy changed the module files"; exit 1; }

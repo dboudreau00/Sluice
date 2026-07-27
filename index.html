@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sluice — export viewer</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0E1319;--panel:#151C25;--rule:#232E3B;--bone:#E4E2DC;
+    --dim:#7A8898;--faint:#4A5866;--signal:#35D0B4;--amber:#E9A13B;--ember:#E2504F;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ink);color:var(--bone);
+    font:14px/1.5 'IBM Plex Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  :focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+  header{padding:20px 24px;border-bottom:1px solid var(--rule);
+    display:flex;gap:20px;align-items:baseline;flex-wrap:wrap}
+  .brand{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:19px;letter-spacing:-.02em}
+  .brand span{color:var(--signal)}
+  .use{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;
+    text-transform:uppercase;border:1px solid var(--rule);padding:3px 7px;border-radius:2px;color:var(--dim)}
+  main{padding:22px 24px 60px;max-width:1100px}
+  h2{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--dim);margin:0 0 12px}
+  .attrib{background:var(--panel);border-left:2px solid var(--signal);padding:12px 16px;
+    margin-bottom:28px;font-size:12.5px;color:var(--dim);border-radius:0 3px 3px 0}
+  .attrib b{display:block;color:var(--bone);font-size:11px;letter-spacing:.1em;
+    text-transform:uppercase;margin-bottom:6px;font-family:'JetBrains Mono',monospace;font-weight:500}
+  .attrib li{margin:2px 0}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:10px;letter-spacing:.13em;
+    text-transform:uppercase;color:var(--dim);text-align:left;padding:8px 12px;
+    border-bottom:1px solid var(--rule);white-space:nowrap}
+  td{padding:9px 12px;border-bottom:1px solid var(--panel)}
+  tbody tr:hover{background:var(--panel)}
+  .val{font-family:'JetBrains Mono',monospace;max-width:400px;overflow:hidden;
+    text-overflow:ellipsis;white-space:nowrap;display:block}
+  .kind{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--dim);text-transform:uppercase}
+  .score{display:flex;align-items:center;gap:7px;font-family:'JetBrains Mono',monospace;font-size:11px}
+  .pips{display:flex;gap:2px}
+  .pips i{width:3px;height:12px;background:var(--rule);border-radius:.5px}
+  .pips i.on{background:var(--signal)}.pips i.on.hot{background:var(--ember)}
+  input[type=file]{font-size:12px;color:var(--dim)}
+  .drop{border:1px dashed var(--rule);border-radius:4px;padding:34px 24px;text-align:center;color:var(--dim)}
+  .drop b{display:block;font-family:'Space Grotesk',sans-serif;color:var(--bone);
+    font-size:15px;margin-bottom:8px}
+  code{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--amber)}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">slu<span>ice</span></div>
+  <div class="use" id="use">no export loaded</div>
+  <div class="use" id="count"></div>
+  <input type="file" id="file" accept=".json" aria-label="Load an export file">
+</header>
+
+<main>
+  <div class="drop" id="drop">
+    <b>Load an export to view it</b>
+    Generate one with <code>go run ./examples/export -use=redistribute &gt; export.json</code>,
+    then pick the file above.
+  </div>
+
+  <div id="content" hidden>
+    <div class="attrib" id="attrib"></div>
+    <h2>Indicators <em style="font-style:normal;color:var(--faint);text-transform:none;letter-spacing:0">— ranked by corroboration, decayed 7d</em></h2>
+    <table>
+      <thead><tr>
+        <th style="width:120px">Score</th><th style="width:70px">Type</th>
+        <th>Value</th><th style="width:120px">Family</th><th style="width:180px">Sources</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+</main>
+
+<script type="module">
+const $ = (id) => document.getElementById(id);
+
+$('file').addEventListener('change', async (e) => {
+  const f = e.target.files?.[0];
+  if (!f) return;
+  try {
+    render(JSON.parse(await f.text()));
+  } catch (err) {
+    $('drop').innerHTML =
+      `<b>That file didn't parse as an export.</b>Expected JSON from <code>examples/export</code>. ${err.message}`;
+  }
+});
+
+function render(data) {
+  $('drop').hidden = true;
+  $('content').hidden = false;
+  $('use').textContent = data.intended_use ?? 'unknown use';
+  $('count').textContent = `${data.indicators?.length ?? 0} indicators`;
+
+  // Attribution is shown, not buried. Several providers require credit and
+  // the export is the only place anyone will actually look for it.
+  const attrib = data.attribution ?? [];
+  $('attrib').innerHTML = attrib.length
+    ? `<b>Attribution required</b><ul>${attrib.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>`
+    : `<b>No attribution required</b>Every source in this export waives credit.`;
+
+  $('rows').innerHTML = (data.indicators ?? []).map((r) => {
+    const pips = Array.from({length: 5}, (_, i) =>
+      `<i class="${r.score >= (i+1)*20 ? 'on' + (r.score >= 80 ? ' hot' : '') : ''}"></i>`).join('');
+    const src = r.sources ?? [];
+    return `<tr>
+      <td><span class="score"><span class="pips">${pips}</span>${r.score}</span></td>
+      <td><span class="kind">${esc(r.type)}</span></td>
+      <td><span class="val" title="${esc(r.value)}">${esc(r.value)}</span></td>
+      <td><span class="kind">${esc(r.family || '—')}</span></td>
+      <td><span class="kind">${src.length}× ${esc(src[0] ?? '')}${src.length > 1 ? ' +' + (src.length-1) : ''}</span></td>
+    </tr>`;
+  }).join('');
+}
+
+// Indicator values are attacker-controlled strings. Escape before rendering.
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g,
+    (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+</script>
+</body>
+</html>
