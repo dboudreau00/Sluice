@@ -18,7 +18,7 @@ No dependencies. `go.mod` has no `require` block and CI fails the build if one
 appears.
 
 ```
-go get github.com/yourorg/sluice
+go get github.com/dboudreau00/sluice
 ```
 
 Requires Go 1.23 or later.
@@ -226,15 +226,17 @@ be a problem, but it does not enforce anything.
 
 ## Testing
 
-The suite runs against recorded fixtures in `testdata/`. No network, no
+The suite runs against synthetic fixtures in `testdata/`. No network, no
 credentials, no flakes.
 
 ```
 go test ./...
 ```
 
-Fixtures use RFC 5737 documentation addresses and `.invalid` domains. Shape is
-real; values are not. Nobody should be able to mistake a fixture for live
+Fixtures use RFC 5737 documentation addresses and `.invalid` domains. They are
+written by hand to the fields each adapter reads, not captured from the
+providers, so a passing suite does not prove a live feed still parses. The
+canary below checks that. Nobody should be able to mistake a fixture for live
 intelligence, and no fixture should end up in someone's blocklist because a
 test wrote to the wrong place.
 

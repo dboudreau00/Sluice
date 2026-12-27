@@ -1,0 +1,22 @@
+[
+  {
+    "phish_id": "3000001",
+    "url": "https://login-check.invalid/office/",
+    "phish_detail_url": "https://phishtank.invalid/phish_detail.php?phish_id=3000001",
+    "submission_time": "2026-07-21T05:00:00+00:00",
+    "verified": "yes",
+    "verification_time": "2026-07-21T05:20:00+00:00",
+    "online": "yes",
+    "target": "Microsoft"
+  },
+  {
+    "phish_id": "3000002",
+    "url": "http://parcel-fee.invalid/pay",
+    "phish_detail_url": "https://phishtank.invalid/phish_detail.php?phish_id=3000002",
+    "submission_time": "2026-07-21T04:30:00+00:00",
+    "verified": "yes",
+    "verification_time": "2026-07-21T04:41:00+00:00",
+    "online": "yes",
+    "target": "Other"
+  }
+]

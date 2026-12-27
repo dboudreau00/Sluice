@@ -18,7 +18,7 @@ func mustTime(s string) time.Time {
 	return t
 }
 
-// fixtureServer serves recorded responses by request path. Every adapter is
+// fixtureServer serves synthetic responses by request path. Every adapter is
 // exercised against it, so the whole suite runs offline and deterministically.
 func fixtureServer(t *testing.T, routes map[string]string) *httptest.Server {
 	t.Helper()

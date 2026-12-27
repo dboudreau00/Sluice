@@ -239,4 +239,3 @@ func TestEveryFeedDeclaresTerms(t *testing.T) {
 		}
 	}
 }
-

@@ -171,7 +171,7 @@ func WithUserAgent(ua string) Option {
 func newConfig(defaultBase string, opts ...Option) config {
 	c := config{
 		baseURL:   defaultBase,
-		userAgent: "sluice/" + Version + " (+https://github.com/yourorg/sluice)",
+		userAgent: "sluice/" + Version + " (+https://github.com/dboudreau00/sluice)",
 	}
 	for _, o := range opts {
 		o(&c)

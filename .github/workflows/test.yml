@@ -17,7 +17,7 @@ jobs:
         with:
           go-version: ${{ matrix.go }}
 
-      # The suite runs entirely against recorded fixtures, so it needs no
+      # The suite runs entirely against synthetic fixtures, so it needs no
       # network and no credentials. If a test ever starts requiring either,
       # that is a bug in the test.
       - name: Test

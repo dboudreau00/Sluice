@@ -1,5 +1,5 @@
 // Command canary polls the real provider endpoints and reports when a response
-// stops matching its recorded fixture.
+// stops matching its fixture.
 //
 // This exists because the expensive failure in feed tooling is not a loud one.
 // A provider renames a field, the adapter keeps returning HTTP 200, the parser
@@ -26,7 +26,7 @@ import (
 	"strings"
 	"time"
 
-	sluice "github.com/yourorg/sluice"
+	sluice "github.com/dboudreau00/sluice"
 )
 
 // probe describes how to fetch one feed's raw response for shape comparison.
@@ -101,7 +101,7 @@ func main() {
 	}
 	ua := os.Getenv("SLUICE_USER_AGENT")
 	if ua == "" {
-		ua = "sluice-canary/" + sluice.Version + " (+https://github.com/yourorg/sluice)"
+		ua = "sluice-canary/" + sluice.Version + " (+https://github.com/dboudreau00/sluice)"
 	}
 
 	ctx, cancel := context.WithTimeout(context.Background(), *timeout)
@@ -165,7 +165,7 @@ func check(ctx context.Context, client *http.Client, reg *sluice.Registry, p pro
 		return r
 	}
 
-	// 2. Compare the raw response shape against the recorded fixture.
+	// 2. Compare the raw response shape against the fixture.
 	raw, err := fetchRaw(ctx, client, p, creds, ua)
 	if err != nil {
 		r.State = "error"

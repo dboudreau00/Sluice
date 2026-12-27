@@ -1,0 +1,6 @@
+# Synthetic fixture: botnet C2 addresses, one per line
+#
+192.0.2.21
+198.51.100.22
+203.0.113.23
+# END

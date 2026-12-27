@@ -1,0 +1,34 @@
+{
+  "type": "bundle",
+  "id": "bundle--00000000-0000-4000-8000-000000000000",
+  "objects": [
+    {
+      "type": "ipv4-addr",
+      "id": "ipv4-addr--00000000-0000-4000-8000-000000000001",
+      "value": "203.0.113.9",
+      "created": "2026-01-14T07:10:00Z",
+      "modified": "2026-01-14T07:10:00Z",
+      "labels": ["RedLine"],
+      "external_references": [
+        { "source_name": "sandbox", "url": "https://sandbox.invalid/tasks/1" }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--00000000-0000-4000-8000-000000000002",
+      "pattern": "[domain-name:value = 'payload-host.invalid']",
+      "created": "2026-01-14T07:10:00Z",
+      "modified": "2026-01-14T07:10:00Z",
+      "valid_until": "2026-07-13T07:10:00Z",
+      "labels": ["Lumma"]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--00000000-0000-4000-8000-000000000003",
+      "pattern": "[ipv4-addr:value = '203.0.113.10' AND network-traffic:dst_port = 443]",
+      "created": "2026-01-14T07:10:00Z",
+      "modified": "2026-01-14T07:10:00Z",
+      "labels": ["RedLine"]
+    }
+  ]
+}
