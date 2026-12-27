@@ -198,8 +198,8 @@ func (f *STIXBundle) Fetch(ctx context.Context, c *http.Client) ([]Observation, 
 			Type: typ, Value: raw, Source: f.desc.Slug, Licence: lic,
 			SeenAt: seen, ExpiresAt: exp, ThreatType: "sandbox_ioc",
 			MalwareFamily: family, Reference: ref,
-			Tags:          append(append([]string{}, f.baseTags...), o.Labels...),
-			Raw:           map[string]any{"stix_type": o.Type},
+			Tags: append(append([]string{}, f.baseTags...), o.Labels...),
+			Raw:  map[string]any{"stix_type": o.Type},
 		})
 	}
 	return out, nil

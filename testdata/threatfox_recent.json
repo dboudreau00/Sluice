@@ -1,0 +1,41 @@
+{
+  "query_status": "ok",
+  "data": [
+    {
+      "id": "2000001",
+      "ioc": "198.51.100.44:443",
+      "ioc_type": "ip:port",
+      "threat_type": "botnet_cc",
+      "malware_printable": "RedLine Stealer",
+      "confidence_level": 100,
+      "first_seen": "2026-07-21 07:15:22 UTC",
+      "reporter": "example_reporter",
+      "reference": null,
+      "tags": ["redline"]
+    },
+    {
+      "id": "2000002",
+      "ioc": "api-telemetry-sync.invalid",
+      "ioc_type": "domain",
+      "threat_type": "botnet_cc",
+      "malware_printable": "Lumma Stealer",
+      "confidence_level": 75,
+      "first_seen": "2026-07-21 06:58:10 UTC",
+      "reporter": "example_reporter",
+      "reference": "https://report.invalid/lumma",
+      "tags": null
+    },
+    {
+      "id": "2000003",
+      "ioc": "http://203.0.113.80/gate.php",
+      "ioc_type": "url",
+      "threat_type": "payload_delivery",
+      "malware_printable": "Unknown malware",
+      "confidence_level": 50,
+      "first_seen": "2026-07-21 06:12:44 UTC",
+      "reporter": "example_reporter",
+      "reference": null,
+      "tags": null
+    }
+  ]
+}

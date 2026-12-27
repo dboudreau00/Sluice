@@ -21,7 +21,7 @@ import (
 	"sync"
 	"time"
 
-	sluice "github.com/yourorg/sluice"
+	sluice "github.com/dboudreau00/sluice"
 )
 
 func main() {

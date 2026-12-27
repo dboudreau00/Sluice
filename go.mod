@@ -1,5 +1,4 @@
-// Rename this module path to your own repo before publishing.
-module github.com/yourorg/sluice
+module github.com/dboudreau00/sluice
 
 go 1.23
 

@@ -1,0 +1,38 @@
+{
+  "query_status": "ok",
+  "urls": [
+    {
+      "id": "1000001",
+      "urlhaus_reference": "https://urlhaus.invalid/url/1000001/",
+      "url": "http://192.0.2.15/razor/r4z0r.mips",
+      "url_status": "online",
+      "host": "192.0.2.15",
+      "date_added": "2026-07-21 09:02:05 UTC",
+      "threat": "malware_download",
+      "reporter": "example_reporter",
+      "tags": ["elf", "mirai"]
+    },
+    {
+      "id": "1000002",
+      "urlhaus_reference": "https://urlhaus.invalid/url/1000002/",
+      "url": "https://cdn-update.invalid/setup.exe",
+      "url_status": "offline",
+      "host": "cdn-update.invalid",
+      "date_added": "2026-07-21 08:47:31 UTC",
+      "threat": "malware_download",
+      "reporter": "example_reporter",
+      "tags": null
+    },
+    {
+      "id": "1000003",
+      "urlhaus_reference": "https://urlhaus.invalid/url/1000003/",
+      "url": "http://198.51.100.7:8080/bins/x86",
+      "url_status": "online",
+      "host": "198.51.100.7:8080",
+      "date_added": "2026-07-21 08:30:00 UTC",
+      "threat": "malware_download",
+      "reporter": "example_reporter",
+      "tags": ["elf"]
+    }
+  ]
+}
