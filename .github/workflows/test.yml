@@ -52,5 +52,5 @@ jobs:
             exit 1
           fi
           go mod tidy
-          git diff --exit-code go.mod go.sum 2>/dev/null || {
+          git diff --exit-code -- go.mod go.sum || {
             echo "go mod tidy changed the module files"; exit 1; }
